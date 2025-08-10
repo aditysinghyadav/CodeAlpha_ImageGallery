@@ -1,0 +1,157 @@
+
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="styles.css">
+<title>Image Gallery</title>
+</head>
+<body>
+<div class="gallery">
+<div class="gallery-item" onclick="openLightbox(); currentSlide(1)">
+<img src="image1.jpg" alt="Image 1">
+</div>
+<div class="gallery-item" onclick="openLightbox(); currentSlide(2)">
+<img src="image2.jpg" alt="Image 2">
+</div>
+<div class="gallery-item" onclick="openLightbox(); currentSlide(3)">
+<img src="image3.jpg" alt="Image 3">
+</div>
+<!-- Add more images as needed -->
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+<span class="close" onclick="closeLightbox()">&times;</span>
+<div class="lightbox-content">
+<div class="prev" onclick="plusSlides(-1)">&#10094;</div>
+<div class="next" onclick="plusSlides(1)">&#10095;</div>
+<img class="lightbox-image" id="lightboxImage" src="" alt="">
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+```
+
+2. CSS for Styling: Use CSS to style the gallery and lightbox.
+
+```css
+body {
+font-family: Arial, sans-serif;
+}
+
+.gallery {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+}
+
+.gallery-item {
+margin: 10px;
+transition: transform 0.2s;
+}
+
+.gallery-item img {
+width: 200px;
+height: auto;
+border-radius: 5px;
+}
+
+.gallery-item:hover {
+transform: scale(1.05);
+}
+
+.lightbox {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background-color: rgba(0, 0, 0, 0.8);
+justify-content: center;
+align-items: center;
+}
+
+.lightbox-content {
+position: relative;
+}
+
+.lightbox-image {
+max-width: 90%;
+max-height: 80%;
+}
+
+.prev, .next {
+cursor: pointer;
+position: absolute;
+top: 50%;
+transform: translateY(-50%);
+color: white;
+font-size: 30px;
+}
+
+.prev {
+left: 10px;
+}
+
+.next {
+right: 10px;
+}
+```
+
+3. JavaScript for Navigation: Add functionality for the lightbox and navigation buttons.
+
+```javascript
+let currentIndex = 0;
+
+function openLightbox() {
+document.getElementById("lightbox").style.display = "flex";
+}
+
+function closeLightbox() {
+document.getElementById("lightbox").style.display = "none";
+}
+
+function currentSlide(n) {
+showSlide(currentIndex = n);
+}
+
+function plusSlides(n) {
+showSlide(currentIndex += n);
+}
+
+function showSlide(n) {
+const images = document.querySelectorAll('.gallery-item img');
+const lightboxImage = document.getElementById("lightboxImage");
+
+if (n > images.length) { currentIndex = 1; }
+if (n < 1) { currentIndex = images.length; }
+
+lightboxImage.src = images[currentIndex - 1].src;
+}
+
+// Initialize the lightbox with the first image
+document.addEventListener('DOMContentLoaded', (event) => {
+showSlide(currentIndex);
+});
+```
+
+4. Responsive Design: Ensure the gallery is responsive. You can use CSS media queries to adjust the layout for smaller screens.
+
+```css
+@media (max-width: 600px) {
+.gallery-item {
+width: 100%;
+}
+
+.gallery-item img {
+width: 100%;
+}
+}
+`
